@@ -1,0 +1,54 @@
+<h1 class="h3 mb-3"><%= titulo %></h1>
+<a class="btn btn-secondary mb-3" href="/productos">← Volver</a>
+
+<form action="<%= action %>" method="<%= method %>" class="card shadow-sm p-3 p-md-4">
+  <div class="row g-3"><!-- usa el grid de Bootstrap -->
+    <div class="col-md-6">
+      <label class="form-label">Producto *</label>
+      <input class="form-control" name="producto" maxlength="50" required value="<%= data.producto || '' %>">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Marca *</label>
+      <select class="form-select" name="idMarca" required>
+        <option value="">-- Selecciona --</option>
+        <% marcas.forEach(m => { %>
+          <option value="<%= m.idMarca %>" <%= String(m.idMarca)===String(data.idMarca)?'selected':'' %>>
+            <%= m.marca %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Descripción</label>
+      <input class="form-control" name="Descripcion" maxlength="100" value="<%= data.Descripcion || '' %>">
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Precio costo *</label>
+      <div class="input-group">
+        <span class="input-group-text">Q</span>
+        <input class="form-control" type="number" step="0.01" min="0" name="precio_costo" required value="<%= data.precio_costo || '' %>">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Precio venta *</label>
+      <div class="input-group">
+        <span class="input-group-text">Q</span>
+        <input class="form-control" type="number" step="0.01" min="0" name="precio_venta" required value="<%= data.precio_venta || '' %>">
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Existencia *</label>
+      <input class="form-control" type="number" step="1" min="0" name="existencia" required value="<%= data.existencia || '' %>">
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-primary" type="submit">✔ Guardar</button>
+    <a class="btn btn-secondary" href="/productos">Cancelar</a>
+  </div>
+</form>
